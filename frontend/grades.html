@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMS — Grades</title>
+
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body class="app-layout">
+
+<!-- Sidebar Navigation -->
+
+<aside class="sidebar" id="sidebar">
+
+<div class="sidebar__brand">
+<span class="brand-icon">■</span>
+<span class="brand-name">SMS Portal</span>
+</div>
+
+<nav class="sidebar__nav">
+
+<a href="dashboard.html" class="nav-link">
+<span class="nav-icon">■</span> Dashboard
+</a>
+
+<a href="students.html" class="nav-link">
+<span class="nav-icon">■</span> Students
+</a>
+
+<a href="courses.html" class="nav-link">
+<span class="nav-icon">■</span> Courses
+</a>
+
+<a href="grades.html" class="nav-link active">
+<span class="nav-icon">■</span> Grades
+</a>
+
+<a href="attendance.html" class="nav-link">
+<span class="nav-icon">■</span> Attendance
+</a>
+
+<a href="library.html" class="nav-link">
+<span class="nav-icon">■</span> Library
+</a>
+
+<a href="fees.html" class="nav-link">
+<span class="nav-icon">■</span> Fees
+</a>
+
+</nav>
+
+<div class="sidebar__footer">
+<span id="currentUser" class="user-name">Dr A.J. Fofanah</span>
+<button onclick="logout()" class="btn btn--ghost btn--sm">
+Logout
+</button>
+</div>
+
+</aside>
+
+<!-- Main Application -->
+
+<div class="app-container">
+
+<header class="topbar">
+
+<button
+class="topbar__toggle"
+onclick="toggleSidebar()"
+aria-label="Menu">
+■ </button>
+
+<div class="topbar__title">
+<h1>Grades</h1>
+<span class="topbar__breadcrumb">
+Home / Grades
+</span>
+</div>
+
+<div class="topbar__actions">
+<span class="badge badge--info" id="academicYear">
+2024/2025
+</span>
+
+<div class="avatar" title="Profile">
+AJ
+</div>
+</div>
+
+</header>
+
+<!-- Main Content -->
+
+<main class="main-content">
+
+<!-- Grade Entry -->
+
+<div class="card">
+
+<div class="card__header">
+
+<span class="card__title">
+Enter Grades
+</span>
+
+<div style="display:flex;gap:8px;">
+
+<select
+id="gradeCourse"
+class="form-control"
+style="width:200px;"
+onchange="loadAssessmentGrades()">
+
+<option value="">
+Select Course…
+</option>
+
+</select>
+
+<select
+    id="gradeAssessment"
+    class="form-control"
+    style="width:200px;"
+    onchange="loadSelectedGradeSheet()">
+
+    <option value="">
+        Select Assessment…
+    </option>
+
+</select>
+</div>
+
+</div>
+
+<div id="gradeEntryTable">
+
+<p style="text-align:center;padding:32px;color:#607D9B;">
+
+Select a course and assessment to load the grade sheet
+
+</p>
+
+</div>
+
+</div>
+
+</main>
+
+</div>
+
+<!-- JavaScript -->
+
+<script src="js/api.js"></script>
+
+<script src="js/auth.js"></script>
+
+<script src="js/grades.js"></script>
+
+</body>
+</html>

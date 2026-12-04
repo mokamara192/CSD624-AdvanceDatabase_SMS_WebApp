@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SMS — Library</title>
+
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css">
+
+</head>
+
+
+<body class="app-layout">
+
+
+<!-- =========================================================
+     Sidebar Navigation
+     ========================================================= -->
+
+<aside class="sidebar" id="sidebar">
+
+
+<div class="sidebar__brand">
+
+    <span class="brand-icon">■</span>
+
+    <span class="brand-name">
+        SMS Portal
+    </span>
+
+</div>
+
+
+<nav class="sidebar__nav">
+
+
+    <a
+        href="dashboard.html"
+        class="nav-link">
+
+        <span class="nav-icon">■</span>
+        Dashboard
+
+    </a>
+
+
+    <a
+        href="students.html"
+        class="nav-link">
+
+        <span class="nav-icon">■</span>
+        Students
+
+    </a>
+
+
+    <a
+        href="courses.html"
+        class="nav-link">
+
+        <span class="nav-icon">■</span>
+        Courses
+
+    </a>
+
+
+    <a
+        href="grades.html"
+        class="nav-link">
+
+        <span class="nav-icon">■</span>
+        Grades
+
+    </a>
+
+
+    <a
+        href="attendance.html"
+        class="nav-link">
+
+        <span class="nav-icon">■</span>
+        Attendance
+
+    </a>
+
+
+    <a
+        href="library.html"
+        class="nav-link active">
+
+        <span class="nav-icon">■</span>
+        Library
+
+    </a>
+
+
+    <a
+        href="fees.html"
+        class="nav-link">
+
+        <span class="nav-icon">■</span>
+        Fees
+
+    </a>
+
+
+</nav>
+
+
+<div class="sidebar__footer">
+
+
+    <span
+        id="currentUser"
+        class="user-name">
+
+        Dr A.J. Fofanah
+
+    </span>
+
+
+    <button
+        onclick="logout()"
+        class="btn btn--ghost btn--sm">
+
+        Logout
+
+    </button>
+
+
+</div>
+
+</aside>
+
+
+
+<!-- =========================================================
+     Main Application
+     ========================================================= -->
+
+<div class="app-container">
+
+
+
+<!-- =====================================================
+     Topbar
+     ===================================================== -->
+
+<header class="topbar">
+
+
+    <button
+        class="topbar__toggle"
+        onclick="toggleSidebar()"
+        aria-label="Menu">
+
+        ■
+
+    </button>
+
+
+    <div class="topbar__title">
+
+
+        <h1>
+            Library
+        </h1>
+
+
+        <span class="topbar__breadcrumb">
+
+            Home / Library
+
+        </span>
+
+
+    </div>
+
+
+    <div class="topbar__actions">
+
+
+        <span
+            class="badge badge--info"
+            id="academicYear">
+
+            2024/2025
+
+        </span>
+
+
+        <div
+            class="avatar"
+            title="Profile">
+
+            AJ
+
+        </div>
+
+
+    </div>
+
+
+</header>
+
+
+
+<!-- =====================================================
+     Main Content
+     ===================================================== -->
+
+<main class="main-content">
+
+
+    <!-- Library Card -->
+
+    <div class="card">
+
+
+        <!-- Card Header -->
+
+        <div class="card__header">
+
+
+            <span class="card__title">
+
+                Library Catalogue
+
+            </span>
+
+
+            <div
+                style="
+                    display:flex;
+                    gap:8px;
+                    align-items:center;
+                ">
+
+
+                <!-- Search -->
+
+                <input
+                    type="search"
+                    id="bookSearch"
+                    class="form-control"
+                    style="width:260px;"
+                    placeholder="Title, author, or ISBN…"
+                    oninput="debounce(searchBooks,400)()">
+
+
+
+                <!-- Category -->
+
+                <select
+                    id="bookCategory"
+                    class="form-control"
+                    style="width:180px;"
+                    onchange="searchBooks()">
+
+
+                    <option value="">
+
+                        All Categories
+
+                    </option>
+
+
+                    <option value="Computing">
+
+                        Computing
+
+                    </option>
+
+
+                    <option value="Science">
+
+                        Science
+
+                    </option>
+
+
+                    <option value="Business">
+
+                        Business
+
+                    </option>
+
+
+                </select>
+
+
+                <!-- Overdue Loans -->
+
+                <button
+                    class="btn btn--ghost"
+                    onclick="loadOverdueLoans()">
+
+                    Overdue Loans
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- Books Table -->
+
+        <div id="booksTable">
+
+
+            <p
+                style="
+                    text-align:center;
+                    padding:32px;
+                    color:#607D9B;
+                ">
+
+                Loading library catalogue…
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+</main>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     JavaScript
+     ========================================================= -->
+
+<script src="js/api.js"></script>
+
+<script src="js/auth.js"></script>
+
+<script src="js/library.js"></script>
+
+
+</body>
+
+</html>

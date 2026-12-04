@@ -1,0 +1,155 @@
+/* ■■ Design Tokens ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ */
+:root {
+/* Colour palette */
+--color-navy: #0D1B2A;
+--color-dark-blue: #1B3A5C;
+--color-blue: #1E5FA8;
+--color-cyan: #00B4D8;
+--color-gold: #F4A261;
+--color-green: #2E7D32;
+--color-red: #C62828;
+--color-purple: #6A1B9A;
+--color-white: #FFFFFF;
+--color-off-white: #EFF4FA;
+--color-gray-100: #F8FAFC;
+--color-gray-200: #EFF4FA;
+--color-gray-300: #D0DCE8;
+--color-gray-500: #607D9B;
+--color-gray-800: #1A2A3A;
+
+/* Sidebar */
+--sidebar-width: 240px;
+--sidebar-collapsed: 64px;
+
+/* Spacing scale */
+--space-xs: 4px;
+--space-sm: 8px;
+--space-md: 16px;
+--space-lg: 24px;
+--space-xl: 32px;
+--space-2xl: 48px;
+
+/* Typography */
+--font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+--font-mono: 'Cascadia Code', 'Consolas', monospace;
+--font-sm: 0.875rem;
+--font-base: 1rem;
+--font-lg: 1.125rem;
+--font-xl: 1.25rem;
+--font-2xl: 1.5rem;
+--font-3xl: 1.875rem;
+
+/* Shadows */
+--shadow-sm: 0 1px 3px rgba(0,0,0,.08);
+--shadow-md: 0 4px 12px rgba(0,0,0,.10);
+--shadow-lg: 0 8px 24px rgba(0,0,0,.12);
+
+/* Borders */
+--radius-sm: 6px;
+--radius-md: 10px;
+--radius-lg: 16px;
+--border: 1px solid var(--color-gray-300);
+}
+
+/* ■■ Reset & Base ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+font-family: var(--font-sans);
+font-size: var(--font-base);
+color: var(--color-gray-800);
+background: var(--color-gray-100);
+line-height: 1.5;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ■■ App Layout ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ */
+.app-layout {
+display: grid;
+grid-template-columns: var(--sidebar-width) 1fr;
+min-height: 100vh;
+}
+
+.app-container {
+display: flex;
+flex-direction: column;
+min-height: 100vh;
+overflow: hidden;
+}
+
+/* ■■ Sidebar ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ */
+.sidebar {
+background: var(--color-navy);
+color: var(--color-white);
+display: flex;
+flex-direction: column;
+height: 100vh;
+position: sticky;
+top: 0;
+overflow-y: auto;
+transition: width .25s ease;
+z-index: 100;
+}
+
+.sidebar__brand {
+display: flex;
+align-items: center;
+gap: var(--space-sm);
+padding: var(--space-lg) var(--space-md);
+border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.brand-icon { font-size: 1.5rem; }
+.brand-name {
+font-size: var(--font-lg);
+font-weight: 700;
+color: var(--color-cyan);
+}
+
+/* ■■ Navigation Links ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ */
+.sidebar__nav {
+flex: 1;
+padding: var(--space-md) 0;
+}
+
+.nav-link {
+display: flex;
+align-items: center;
+gap: var(--space-sm);
+padding: var(--space-sm) var(--space-md);
+color: rgba(255,255,255,.7);
+font-size: var(--font-sm);
+border-left: 3px solid transparent;
+transition: all .15s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+color: var(--color-white);
+background: rgba(0, 180, 216, .12);
+border-left-color: var(--color-cyan);
+}
+
+.nav-icon { width: 20px; text-align: center; }
+
+/* ■■ Topbar ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ */
+.topbar {
+display: flex;
+align-items: center;
+gap: var(--space-md);
+background: var(--color-white);
+padding: var(--space-md) var(--space-lg);
+border-bottom: var(--border);
+box-shadow: var(--shadow-sm);
+}
+
+.topbar__title h1 { font-size: var(--font-xl); color: var(--color-navy); }
+.topbar__breadcrumb { font-size: var(--font-sm); color: var(--color-gray-500); }
+.topbar__actions { margin-left: auto; display: flex; align-items: center; gap: var(--space-sm); }
+
+/* ■■ Main Content ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ */
+.main-content {
+flex: 1;
+padding: var(--space-lg);
+overflow-y: auto;
+}
